@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.db
+*.log
+zhulong.env
+.DS_Store

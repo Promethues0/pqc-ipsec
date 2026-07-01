@@ -1,0 +1,14 @@
+product:      烛龙 IPSEC VPN 安全网关 (Zhulong IPSEC VPN Gateway)
+model:        ZL-IPSEC-G10
+version:      V1.0
+serial:       ZL-G10-2026-0001
+build_date:   2026-06-15
+vendor:       烛龙 (zhulong)
+
+backend:      mgmt-api (Go, -tags real, govici + govpp, modernc.org/sqlite)
+target:       linux/amd64, static ELF (CGO_ENABLED=0)
+frontend:     Vue3 + Arco Design Vue (Claude 黏土橙暖色系)
+
+dataplane:    strongSwan 6.x (国密 SM2/SM4/SM3 补丁版) + VPP 25.10 (DPDK)
+crypto:       国密 SM2/SM3/SM4 ; AES/SHA ; ML-KEM (FIPS 203) 混合密钥交换
+pqc:          RFC 9370 (IKEv2 多密钥交换) + RFC 9242 (IKE_INTERMEDIATE), ke1_mlkem{512,768,1024}, hybrid-only

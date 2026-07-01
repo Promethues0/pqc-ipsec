@@ -1,0 +1,100 @@
+:root {
+  /* 烛龙 · Claude 暖色系（黏土橙）— 头部改暖炭黑、主色改黏土橙 */
+  --flk-header-bg: linear-gradient(90deg, #191714 0%, #22201d 60%, #2a221c 100%);
+  --flk-primary: #b4552d;          /* 黏土橙 clay terracotta */
+  --flk-primary-hover: #a34824;
+  --flk-content-bg: #f7f5f1;       /* 暖纸背景 */
+
+  /* 暖中性色阶（替代 Arco 的冷灰，统一全站质感） */
+  --zl-text: #2b2520;              /* 主文本 */
+  --zl-text-2: #6f6760;           /* 次级文本/标签 */
+  --zl-text-3: #9a8f86;           /* 提示/弱化文本 */
+  --zl-line: #ece6df;             /* 暖描边 */
+  --zl-line-soft: #f3eee8;        /* 更浅的分隔线 */
+  --zl-surface-2: #faf6f1;        /* 暖底（表头/填充） */
+
+  /* 柔和暖投影（卡片层级） */
+  --zl-shadow: 0 1px 3px rgba(74, 47, 26, 0.04), 0 6px 18px rgba(74, 47, 26, 0.045);
+  --zl-shadow-hover: 0 2px 6px rgba(74, 47, 26, 0.06), 0 10px 28px rgba(74, 47, 26, 0.07);
+  --zl-radius: 12px;
+}
+
+/* 覆盖 Arco Design 主色阶（--primary-1..10，RGB），全线按钮/链接/激活/开关随之变橙。
+   Arco 把默认 token 定义在 body 上，故必须同时覆盖 :root 与 body（且 global.less 在 arco.css 之后加载）。 */
+:root,
+body {
+  --primary-1: 247, 235, 228;
+  --primary-2: 240, 212, 199;
+  --primary-3: 226, 178, 156;
+  --primary-4: 210, 140, 110;
+  --primary-5: 198, 98, 70;
+  --primary-6: 178, 78, 52;        /* 主 accent #B4552D */
+  --primary-7: 150, 62, 40;
+  --primary-8: 120, 50, 31;
+  --primary-9: 92, 38, 23;
+  --primary-10: 60, 24, 14;
+}
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body {
+  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #2b2520;
+  background: var(--flk-content-bg);
+}
+
+/* ---- 通用页面容器 ---- */
+.page { padding: 20px; }
+.page-card {
+  background: #fff;
+  border-radius: var(--zl-radius, 12px);
+  padding: 20px 22px;
+  border: 1px solid var(--zl-line, #ece6df);
+  box-shadow: var(--zl-shadow);
+}
+.page-card + .page-card { margin-top: 16px; }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.toolbar-left { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.toolbar-right { display: flex; gap: 8px; align-items: center; }
+
+.text-link { color: var(--flk-primary); cursor: pointer; }
+.text-danger { color: #f53f3f; cursor: pointer; }
+.action-cell { display: flex; gap: 14px; }
+
+/* 表格操作图标按钮组（刷新/密度/列设置） */
+.table-tools { display: flex; gap: 6px; }
+.table-tools .arco-btn { color: #4e5969; }
+
+/* 让内容区表格更紧凑、贴近 Arco 后台风格（暖底表头） */
+.arco-table-th { background: var(--zl-surface-2, #faf6f1) !important; font-weight: 600; color: var(--zl-text-2, #6f6760); }
+.arco-table-td { color: var(--zl-text, #2b2520); }
+
+/* 筛选条 */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.filter-item { display: flex; align-items: center; gap: 8px; }
+.filter-item > span { color: #4e5969; white-space: nowrap; }
+
+.status-dot { display: inline-flex; align-items: center; gap: 6px; }
+.status-dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #c9cdd4; display: inline-block; }
+.status-dot.online::before { background: #00b42a; }
+.status-dot.offline::before { background: #c9cdd4; }
+.status-dot.error::before { background: #f53f3f; }
+
+/* 滚动条美化 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #d8cdc2; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #c8b8a9; }
+::-webkit-scrollbar-track { background: transparent; }

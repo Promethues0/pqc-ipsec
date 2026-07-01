@@ -1,0 +1,25 @@
+[Unit]
+Description=烛龙 IPSEC VPN 网关 管理后端 (zhulong-ipsec-gw)
+Documentation=https://zhulong.local/ipsec
+After=network-online.target
+Wants=network-online.target
+# 与数据面/控制面服务的先后（存在则等待）
+After=vpp.service strongswan.service
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/local/zhulong
+EnvironmentFile=/usr/local/zhulong/zhulong.env
+ExecStart=/usr/local/zhulong/bin/mgmt-api
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+# 访问 charon/VPP 的 unix socket 需要相应权限（appliance 上通常 root）
+# 国密库（real 驱动若 exec swanctl.sh 时需要）
+Environment=LD_LIBRARY_PATH=/usr/local/strongswan_vpp/gmssl/lib:/usr/local/tongsuo/lib64
+StandardOutput=append:/data/vpn/logs/vpn/zhulong-ipsec-gw.log
+StandardError=append:/data/vpn/logs/vpn/zhulong-ipsec-gw.log
+
+[Install]
+WantedBy=multi-user.target
