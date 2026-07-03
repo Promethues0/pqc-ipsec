@@ -85,8 +85,9 @@ function gaugeOption(g) {
 
 onMounted(async () => {
   try {
-    Object.assign(ov, await dashboardApi.overview())
-    const t = await dashboardApi.traffic()
+    // 两个独立请求并行，缩短首屏等待
+    const [o, t] = await Promise.all([dashboardApi.overview(), dashboardApi.traffic()])
+    Object.assign(ov, o)
     series.up = t.up || []
     series.down = t.down || []
   } catch (e) { /* http.js 已提示 */ }

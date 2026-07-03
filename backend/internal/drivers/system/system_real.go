@@ -7,6 +7,7 @@ package system
 
 import (
 	"fmt"
+	"net"
 	"os"
 	"os/exec"
 	"strconv"
@@ -55,9 +56,13 @@ func (Real) Ping(host string, count int) string {
 }
 
 func (Real) PortTest(host string, port int) string {
-	cmd := fmt.Sprintf("timeout 2 bash -c '</dev/tcp/%s/%d' 2>/dev/null && echo '端口可达 (open)' || echo '端口不可达 (closed/timeout)'", host, port)
-	out, _ := exec.Command("bash", "-c", cmd).CombinedOutput()
-	return fmt.Sprintf("Connecting to %s:%d ...\n%s", host, port, out)
+	// 原生 TCP 拨号，不再拼 bash 字符串（避免 host/port 命令注入）。
+	conn, err := net.DialTimeout("tcp", net.JoinHostPort(host, strconv.Itoa(port)), 2*time.Second)
+	if err != nil {
+		return fmt.Sprintf("Connecting to %s:%d ...\n端口不可达 (closed/timeout)", host, port)
+	}
+	conn.Close()
+	return fmt.Sprintf("Connecting to %s:%d ...\n端口可达 (open)", host, port)
 }
 
 func (Real) DebugLog(module string) string {

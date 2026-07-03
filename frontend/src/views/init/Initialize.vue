@@ -65,7 +65,7 @@
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { Message } from '@arco-design/web-vue'
 
@@ -94,13 +94,15 @@ function next() {
   if (step.value === 2 && !generated.value) return Message.warning('请先生成设备密钥')
   step.value++
 }
+let genTimer = null
 function genKey() {
   if (!keyForm.pin) return Message.warning('请设置 PIN 码')
   generating.value = true
-  setTimeout(() => { generating.value = false; generated.value = true; Message.success('SM2 设备密钥已生成') }, 900)
+  genTimer = setTimeout(() => { generating.value = false; generated.value = true; Message.success('SM2 设备密钥已生成') }, 900)
 }
 function download(r) { Message.success('已下载 ' + r.name) }
 function goLogin() { router.replace('/login') }
+onUnmounted(() => { if (genTimer) clearTimeout(genTimer) })
 </script>
 
 <style scoped>

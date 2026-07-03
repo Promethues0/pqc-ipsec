@@ -18,23 +18,25 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import { Message } from '@arco-design/web-vue'
 import { maintApi } from '@/api'
 const info = reactive({ version: '—', strongswan: '—', vpp: '—', build: '—' })
 const uploaded = ref(false)
 const upgrading = ref(false)
 const progress = ref(0)
+let upgradeTimer = null
 onMounted(async () => { try { Object.assign(info, await maintApi.updateInfo()) } catch { /* ignore */ } })
 function onUpload() { uploaded.value = true; Message.success('升级包已上传，校验通过') }
 async function upgrade() {
   upgrading.value = true; progress.value = 0
   try { await maintApi.upgrade() } catch (e) { Message.error(e.message); upgrading.value = false; return }
-  const t = setInterval(() => {
+  upgradeTimer = setInterval(() => {
     progress.value += 10
-    if (progress.value >= 100) { clearInterval(t); upgrading.value = false; Message.success('升级完成，设备将重启') }
+    if (progress.value >= 100) { clearInterval(upgradeTimer); upgradeTimer = null; upgrading.value = false; Message.success('升级完成，设备将重启') }
   }, 200)
 }
+onUnmounted(() => { if (upgradeTimer) clearInterval(upgradeTimer) })
 </script>
 
 <style scoped>.card-title { font-size: 15px; font-weight: 600; margin-bottom: 16px; }</style>

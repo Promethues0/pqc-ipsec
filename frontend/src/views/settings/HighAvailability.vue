@@ -125,7 +125,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import { Message, Modal } from '@arco-design/web-vue'
 import TableTools from '@/components/TableTools.vue'
 import ChevronSteps from '@/components/ChevronSteps.vue'
@@ -186,6 +186,7 @@ async function finish() {
     Message.success('主备高可用配置完成（已生成 keepalived.conf）')
   } catch (e) { Message.error(e.message) }
 }
+onUnmounted(() => clearInterval(syncTimer))
 
 function confirmSwitch() {
   Modal.confirm({

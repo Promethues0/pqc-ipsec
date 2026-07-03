@@ -79,7 +79,10 @@ func (s *Server) updatePolicy(w http.ResponseWriter, r *http.Request) {
 		fail(w, 500, err.Error())
 		return
 	}
-	_ = s.Vici.LoadPolicy(p)
+	if err := s.Vici.LoadPolicy(p); err != nil {
+		fail(w, 500, "策略已更新但下发失败: "+err.Error())
+		return
+	}
 	s.Audit.Log(r, "编辑策略 "+p.Name, "信息")
 	ok(w, p)
 }

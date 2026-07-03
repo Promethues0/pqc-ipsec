@@ -1,4 +1,4 @@
-//go:build !real
+//go:build !real && !swan
 
 // Default build: in-memory mock drivers. Runs anywhere (macOS, CI) with no
 // strongSwan/VPP. Select with MGMT_DRIVER=mock (the default).

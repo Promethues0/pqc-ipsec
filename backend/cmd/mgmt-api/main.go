@@ -24,6 +24,9 @@ import (
 
 func main() {
 	cfg := config.Load()
+	if err := cfg.EnsureSecrets(); err != nil {
+		log.Fatalf("拒绝以不安全配置启动: %v", err)
+	}
 
 	st, err := store.Open(cfg.DBPath)
 	if err != nil {
